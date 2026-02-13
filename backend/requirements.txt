@@ -1,0 +1,8 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+aiosqlite==0.20.0
+pydantic==2.10.5
+PyJWT==2.10.1
+scipy>=1.11.0
+numpy>=1.24.0

@@ -1,0 +1,14 @@
+Read the agent-info/ contents, and then read the codebase, to get information about this project. You're going to be responsible for writing all new code 
+
+
+This is the exact sequence of events that I want to happen:
+i) User uploads rosbag(s) through the frontend
+ii) Backend takes the rosbag(s) and does the naming convention checks, checks out the correct hash in turtle_interfaces and updates the corresponding database fields. If the checks were successful, it updates the corresponding database fields and saves the rosbag in the filesystem, with this pattern: rosbags/{year}/{car}/{mission}/{rosbag_name}/
+   ├── rosbag_name/
+iii) IF those checks were successful, the frontend updates the UI, with the rosbags being visible on the left hand panel. These rosbags now have a bar inside them (in the UI) that says "Processing...". This bar doesnt leave until the next part of the process finishes.
+iv) Backend now applies the rosbag processing procedure. That means that it checks out turtle_interfaces at the correct hash, builds it, caches the built files for later use (because same date rosbags use the same interfaces), and then it runs the mcap convert script found in helper_files/. Once the mcap convert has succeded, the backend places the mcap file in the PARENT directory of the rosbag inside the file system, like this: rosbags/{year}/{car}/{mission}/{rosbag_name}/
+   ├── rosbag_name/           # Original rosbag files
+   │   ├── metadata.yaml
+   │   └── *.db3
+   └── rosbag_name.mcap       # Generated mcap file (after conversion) . It also updates the database with the mcap path, etc..
+v) THEN, if this procedure was successful, the frontend removes the "Processing..." text and bar, and puts the green "READY" box, like it used to.

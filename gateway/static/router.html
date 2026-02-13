@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Engineering Portal | ARISTURTLE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="/css/shared.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-dark": "#101922",
+                        "surface": "#1a2634",
+                        "surface-border": "#2a3b4d",
+                        "header-bg": "#111a22",
+                        "header-border": "#233648",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-dark min-h-screen flex flex-col font-display antialiased overflow-x-hidden">
+
+    <!-- Top Navigation -->
+    <header class="flex items-center justify-between whitespace-nowrap border-b border-header-border px-6 py-4 bg-header-bg">
+        <div class="flex items-center gap-4 text-white">
+            <img src="/assets/logo.png" alt="ARISTURTLE" class="h-10 object-contain" />
+            <h2 class="text-xl font-bold leading-tight tracking-tight">Engineering Portal</h2>
+        </div>
+        <div class="flex flex-1 justify-end gap-4 items-center">
+            <!-- Settings -->
+            <a
+                href="/settings"
+                class="flex items-center justify-center rounded-lg size-10 bg-[#233648] text-white hover:bg-primary/20 hover:text-primary transition-colors duration-200"
+                title="Settings"
+            >
+                <span class="material-symbols-outlined" style="font-size: 22px;">settings</span>
+            </a>
+            <!-- User avatar -->
+            <button
+                id="user-menu-btn"
+                class="flex items-center gap-3 px-3 py-1.5 rounded-lg hover:bg-[#233648] transition-colors cursor-pointer"
+                title="Account"
+            >
+                <span id="user-email" class="text-sm text-slate-400 hidden sm:inline"></span>
+                <div id="user-avatar" class="size-10 rounded-full bg-primary/20 border-2 border-primary/40 flex items-center justify-center text-primary font-bold text-sm">
+                    --
+                </div>
+            </button>
+            <!-- Logout -->
+            <button
+                id="logout-btn"
+                class="flex items-center justify-center rounded-lg size-10 bg-[#233648] text-slate-400 hover:bg-red-500/20 hover:text-red-400 transition-colors duration-200"
+                title="Sign out"
+            >
+                <span class="material-symbols-outlined" style="font-size: 22px;">logout</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col items-center justify-center px-6 py-10 w-full max-w-[1400px] mx-auto">
+
+        <!-- Header Section -->
+        <div class="w-full max-w-4xl text-center mb-12">
+            <h1 class="text-white text-4xl md:text-5xl font-black leading-tight tracking-[-0.02em] mb-4">
+                Select Application
+            </h1>
+            <p class="text-[#92adc9] text-lg font-normal leading-relaxed max-w-2xl mx-auto">
+                Choose a tool to begin. Connect to rosbag analysis, real-time telemetry, or inventory management.
+            </p>
+        </div>
+
+        <!-- Selection Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl px-4">
+
+            <!-- Card 1: DV ROSBAGS (active) -->
+            <a href="/rosbags/" class="group relative flex flex-col bg-surface rounded-xl border border-surface-border p-1 transition-all duration-300 hover:border-primary hover:shadow-[0_0_30px_-5px_rgba(19,127,236,0.3)] hover:-translate-y-1 cursor-pointer">
+                <div class="h-40 w-full overflow-hidden rounded-lg bg-[#111a22] relative">
+                    <!-- Gradient background with icon -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/30 via-primary/10 to-transparent group-hover:from-primary/40 transition-all duration-500"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-20 group-hover:opacity-30 transition-opacity">
+                        <span class="material-symbols-outlined text-primary" style="font-size: 96px;">folder_zip</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+                    <div class="absolute bottom-3 left-3 bg-primary text-white p-2 rounded-lg shadow-lg">
+                        <span class="material-symbols-outlined block">folder_zip</span>
+                    </div>
+                </div>
+                <div class="p-5 flex flex-col gap-2">
+                    <h3 class="text-white text-xl font-bold tracking-tight group-hover:text-primary transition-colors">DV ROSBAGS</h3>
+                    <p class="text-[#92adc9] text-sm leading-relaxed">
+                        Upload, replay, and visualize ROS bag files (.mcap). Post-session analysis with charts and Foxglove.
+                    </p>
+                    <div class="mt-4 flex items-center text-primary font-medium text-sm group-hover:underline">
+                        Open Application <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 2: TELEMETRY DATA (coming soon) -->
+            <div class="group relative flex flex-col bg-surface rounded-xl border border-surface-border p-1 opacity-60 cursor-not-allowed">
+                <div class="h-40 w-full overflow-hidden rounded-lg bg-[#111a22] relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/20 via-emerald-500/5 to-transparent"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-15">
+                        <span class="material-symbols-outlined text-emerald-500" style="font-size: 96px;">monitoring</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+                    <div class="absolute bottom-3 left-3 bg-emerald-500/50 text-white p-2 rounded-lg shadow-lg">
+                        <span class="material-symbols-outlined block">monitoring</span>
+                    </div>
+                    <!-- Coming Soon badge -->
+                    <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                        Coming Soon
+                    </div>
+                </div>
+                <div class="p-5 flex flex-col gap-2">
+                    <h3 class="text-white text-xl font-bold tracking-tight">TELEMETRY DATA</h3>
+                    <p class="text-[#92adc9] text-sm leading-relaxed">
+                        Real-time stream analysis and signal monitoring. Connect directly to live robot endpoints.
+                    </p>
+                    <div class="mt-4 flex items-center text-slate-500 font-medium text-sm">
+                        Not yet available <span class="material-symbols-outlined text-sm ml-1">schedule</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: LV STOCK (coming soon) -->
+            <div class="group relative flex flex-col bg-surface rounded-xl border border-surface-border p-1 opacity-60 cursor-not-allowed">
+                <div class="h-40 w-full overflow-hidden rounded-lg bg-[#111a22] relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-purple-500/20 via-purple-500/5 to-transparent"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-15">
+                        <span class="material-symbols-outlined text-purple-500" style="font-size: 96px;">inventory_2</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+                    <div class="absolute bottom-3 left-3 bg-purple-500/50 text-white p-2 rounded-lg shadow-lg">
+                        <span class="material-symbols-outlined block">inventory_2</span>
+                    </div>
+                    <!-- Coming Soon badge -->
+                    <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                        Coming Soon
+                    </div>
+                </div>
+                <div class="p-5 flex flex-col gap-2">
+                    <h3 class="text-white text-xl font-bold tracking-tight">LV STOCK</h3>
+                    <p class="text-[#92adc9] text-sm leading-relaxed">
+                        Access archival stock data and inventory history. Browse database records for trend analysis.
+                    </p>
+                    <div class="mt-4 flex items-center text-slate-500 font-medium text-sm">
+                        Not yet available <span class="material-symbols-outlined text-sm ml-1">schedule</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Status Bar -->
+    <footer class="w-full border-t border-header-border py-3 bg-header-bg">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center text-xs font-medium text-[#92adc9]">
+            <div class="flex gap-4">
+                <span class="flex items-center gap-2">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    Server: Online
+                </span>
+                <span class="hidden sm:inline">|</span>
+                <span class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[14px] text-primary">api</span>
+                    1 Application Active
+                </span>
+            </div>
+            <div>v1.0.0</div>
+        </div>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/router.js"></script>
+</body>
+</html>

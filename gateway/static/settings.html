@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Settings | ARISTURTLE Engineering Portal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="/css/shared.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-dark": "#101922",
+                        "surface": "#1a2634",
+                        "surface-border": "#2a3b4d",
+                        "header-bg": "#111a22",
+                        "header-border": "#233648",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-dark min-h-screen flex flex-col font-display antialiased">
+
+    <!-- Top Navigation -->
+    <header class="flex items-center justify-between whitespace-nowrap border-b border-header-border px-6 py-4 bg-header-bg">
+        <div class="flex items-center gap-4 text-white">
+            <a href="/" class="flex items-center gap-4 hover:opacity-80 transition-opacity">
+                <img src="/assets/logo.png" alt="ARISTURTLE" class="h-10 object-contain" />
+                <h2 class="text-xl font-bold leading-tight tracking-tight">Engineering Portal</h2>
+            </a>
+        </div>
+        <div class="flex items-center gap-4">
+            <a
+                href="/"
+                class="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#233648] text-slate-300 hover:text-white hover:bg-primary/20 transition-colors text-sm font-medium"
+            >
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                Back to Portal
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col items-center px-6 py-12 w-full max-w-2xl mx-auto">
+
+        <h1 class="text-white text-3xl font-bold tracking-tight mb-8 self-start">Account Settings</h1>
+
+        <!-- Profile Section -->
+        <section class="w-full bg-surface border border-surface-border rounded-xl p-6 mb-6">
+            <h2 class="text-white text-lg font-bold mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-[22px]">person</span>
+                Profile
+            </h2>
+            <div class="space-y-4">
+                <div class="flex items-center justify-between py-3 border-b border-surface-border">
+                    <div>
+                        <p class="text-sm text-slate-400">Email</p>
+                        <p id="profile-email" class="text-white font-medium">Loading...</p>
+                    </div>
+                    <span class="material-symbols-outlined text-slate-500">mail</span>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-surface-border">
+                    <div>
+                        <p class="text-sm text-slate-400">Member since</p>
+                        <p id="profile-created" class="text-white font-medium">Loading...</p>
+                    </div>
+                    <span class="material-symbols-outlined text-slate-500">calendar_today</span>
+                </div>
+                <div class="flex items-center justify-between py-3">
+                    <div>
+                        <p class="text-sm text-slate-400">Last login</p>
+                        <p id="profile-login" class="text-white font-medium">Loading...</p>
+                    </div>
+                    <span class="material-symbols-outlined text-slate-500">schedule</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Google Account Linking Section -->
+        <section id="google-section" class="w-full bg-surface border border-surface-border rounded-xl p-6 mb-6 hidden">
+            <h2 class="text-white text-lg font-bold mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                Google Account
+            </h2>
+
+            <!-- Not linked state -->
+            <div id="google-unlinked" class="hidden">
+                <p class="text-[#92adc9] text-sm mb-4">
+                    Link your Google account for one-click sign-in. You'll still be able to use your ARISTURTLE email and password.
+                </p>
+                <button
+                    id="link-google-btn"
+                    class="flex items-center gap-3 px-5 py-3 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-white font-semibold transition-colors"
+                >
+                    <span class="material-symbols-outlined text-[20px]">link</span>
+                    Link Google Account
+                </button>
+            </div>
+
+            <!-- Linked state -->
+            <div id="google-linked" class="hidden">
+                <div class="flex items-center justify-between py-3">
+                    <div>
+                        <p class="text-sm text-slate-400">Linked Google account</p>
+                        <p id="google-email" class="text-white font-medium"></p>
+                    </div>
+                    <button
+                        id="unlink-google-btn"
+                        class="flex items-center gap-2 px-4 py-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-sm font-medium transition-colors"
+                    >
+                        <span class="material-symbols-outlined text-[16px]">link_off</span>
+                        Unlink
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Session Section -->
+        <section class="w-full bg-surface border border-surface-border rounded-xl p-6">
+            <h2 class="text-white text-lg font-bold mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-[22px]">security</span>
+                Session
+            </h2>
+            <p class="text-[#92adc9] text-sm mb-4">
+                Sign out of your account on this device.
+            </p>
+            <button
+                id="logout-btn"
+                class="flex items-center gap-2 px-5 py-3 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 font-semibold transition-colors"
+            >
+                <span class="material-symbols-outlined text-[20px]">logout</span>
+                Sign Out
+            </button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-header-border py-3 bg-header-bg">
+        <div class="max-w-2xl mx-auto px-6 flex justify-between items-center text-xs font-medium text-[#92adc9]">
+            <span>&copy; 2025 ARISTURTLE Racing</span>
+            <span>Engineering Portal v1.0.0</span>
+        </div>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/settings.js"></script>
+</body>
+</html>

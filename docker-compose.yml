@@ -1,0 +1,72 @@
+services:
+  # -----------------------------------------------------------------------
+  # nginx — reverse proxy + static files (gateway pages + rosbag frontend)
+  # -----------------------------------------------------------------------
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    ports:
+      - "80:80"
+      # - "443:443"  # Uncomment when SSL certs are ready
+    depends_on:
+      - gateway-api
+      - rosbag-api
+    restart: unless-stopped
+
+  # -----------------------------------------------------------------------
+  # gateway-api — auth service (IMAP login, JWT, user management)
+  # -----------------------------------------------------------------------
+  gateway-api:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    environment:
+      - JWT_SECRET=${JWT_SECRET}
+      - IMAP_HOST=${IMAP_HOST:-mail.aristurtle.gr}
+      - IMAP_PORT=${IMAP_PORT:-993}
+      - IMAP_ALLOWED_DOMAIN=${IMAP_ALLOWED_DOMAIN:-aristurtle.gr}
+      - DOMAIN=${DOMAIN:-localhost}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET:-}
+    volumes:
+      - ./gateway/data:/app/data
+    restart: unless-stopped
+
+  # -----------------------------------------------------------------------
+  # rosbag-api — rosbag manager backend (upload, processing, analysis)
+  # -----------------------------------------------------------------------
+  rosbag-api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      - JWT_SECRET=${JWT_SECRET}
+      - MAX_UPLOAD_SIZE_GB=${MAX_UPLOAD_SIZE_GB:-10}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-*}
+      - DATABASE_PATH=/app/data/rosbags.db
+      - ROS2_WORKSPACE_PATH=/ros2_ws
+    volumes:
+      # Persistent data (bind mounts to host directories)
+      - ./data:/app/data
+      - ./backend/rosbags:/app/rosbags
+      - ./backend/build_cache:/app/build_cache
+      # ROS2 workspace (needs git history for turtle_interfaces submodule)
+      - ./ros2_ws:/ros2_ws
+      # Git submodule internals — turtle_interfaces/.git references ../../.git/modules/
+      # which resolves to /.git/modules/ inside the container
+      - ./.git/modules:/.git/modules
+      # SSH keys for GitLab access (turtle_interfaces is a private repo)
+      - ~/.ssh:/root/.ssh:ro
+    restart: unless-stopped
+
+  # -----------------------------------------------------------------------
+  # certbot (optional) — uncomment when ready for HTTPS
+  # -----------------------------------------------------------------------
+  # certbot:
+  #   image: certbot/certbot
+  #   volumes:
+  #     - ./certbot/conf:/etc/letsencrypt
+  #     - ./certbot/www:/var/www/certbot
+  #   # Generate cert:  docker compose run --rm certbot certonly --webroot -w /var/www/certbot -d yourdomain.com
+  #   # Auto-renew:     docker compose run --rm certbot renew
